@@ -1,41 +1,54 @@
+const test = require("node:test");
+const assert = require("node:assert");
+const { defaultTasks, addTask, toggleTask, removeTask, countRemaining } = require("../tasks.js");
 
-function defaultTasks() {
-    return [
-        { title: "Apprendre Git", done: true },
-        { title: "Corriger les TP", done: false },
-        { title: "Réviser JavaScript", done: false },
-        { title: "Préparer le projet", done: false }
-    ];
-}
+test("la liste de départ contient quatre tâches", function () {
+    const tasks = defaultTasks();
+    assert.strictEqual(tasks.length, 4);
+});
 
-function addTask(tasks, title) {
-    const clean = title.trim();
+test("addTask ajoute la tâche à la fin de la liste", function () {
+    const tasks = defaultTasks();
+    addTask(tasks, "Nouvelle tâche");
+    assert.strictEqual(tasks.length, 5);
+    assert.strictEqual(tasks[4].title, "Nouvelle tâche");
+});
 
-    if (clean === "") {
-        return tasks;
-    }
+test("addTask crée une tâche non terminée", function () {
+    const tasks = defaultTasks();
+    addTask(tasks, "Nouvelle tâche");
+    assert.strictEqual(tasks[4].done, false);
+});
 
-    tasks.push({ title: clean, done: false });
-    return tasks;
-}
+test("addTask ignore un titre vide", function () {
+    const tasks = defaultTasks();
+    addTask(tasks, "   ");
+    assert.strictEqual(tasks.length, 4);
+});
 
-function toggleTask(tasks, index) {
-    if (tasks[index]) {
-        tasks[index].done = !tasks[index].done;
-    }
-    return tasks;
-}
+test("addTask retire les espaces autour du titre", function () {
+    const tasks = defaultTasks();
+    addTask(tasks, "  Déployer  ");
+    assert.strictEqual(tasks[4].title, "Déployer");
+});
 
-function removeTask(tasks, index) {
-    tasks.splice(index, 1);
-    return tasks;
-}
+test("toggleTask change le statut d'une tâche", function () {
+    const tasks = defaultTasks();
+    toggleTask(tasks, 1);
+    assert.strictEqual(tasks[1].done, true);
+    toggleTask(tasks, 1);
+    assert.strictEqual(tasks[1].done, false);
+});
 
-if (typeof module !== "undefined") {
-    module.exports = {
-        defaultTasks,
-        addTask,
-        toggleTask,
-        removeTask
-    };
-}
+test("removeTask supprime uniquement la tâche demandée", function () {
+    const tasks = defaultTasks();
+    const kept = tasks[2].title;
+    removeTask(tasks, 1);
+    assert.strictEqual(tasks.length, 3);
+    assert.strictEqual(tasks[1].title, kept);
+});
+
+test("countRemaining compte les tâches à faire", function () {
+    const tasks = defaultTasks();
+    assert.strictEqual(countRemaining(tasks), 3);
+});

@@ -1,22 +1,26 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
- <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>Task Manager Web</title>
- <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
- <main class="app">
- <h1>Task Manager</h1>
- <ul id="task-list"></ul>
- <form id="task-form">
- <input id="task-input" type="text" placeholder="Nouvelle tâche...">
- <button type="submit">+ Ajouter</button>
- </form>
- <p class="version">Task Manager v{{VERSION}}</p>
- </main>
- <script src="tasks.js"></script>
- <script src="script.js"></script>
+    <main class="container">
+        <h1>Task Manager v0.8.0</h1>
+
+        <form id="task-form">
+            <input type="text" id="task-input" placeholder="Nouvelle tâche...">
+            <button type="submit">Ajouter</button>
+        </form>
+
+        <p id="task-count"></p>
+
+        <ul id="task-list"></ul>
+    </main>
+
+    <script src="tasks.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
